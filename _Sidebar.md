@@ -11,6 +11,8 @@
 - [🗺️ Éditeur de maps](Editeur-de-maps)
 - [🔍 Paramètres A2L](Parametres-A2L)
 - [⚡ Auto-mods](Auto-mods)
+- [🚗 Templates véhicule](Templates-vehicule)
+- [🔎 Map-Finder](Map-Finder)
 
 **Git workflow**
 - [🌿 Workflow git](Workflow-git)
