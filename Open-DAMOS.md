@@ -115,14 +115,34 @@ Chaque résultat précise `addressSource` : `a2l` / `open_damos:fingerprint` / `
 
 ## État actuel
 
-### `ressources/edc16c34/open_damos.json` (v1.0.0)
+### `ressources/edc16c34/open_damos.json` (v1.1.0 — 20 entries)
 
 | Catégorie | Entries | Statut |
 |-----------|---------|--------|
-| Stage 1 — couple/fuel/rail | 5 MAPs | ✅ Tous fingerprints validés sur ori.BIN et Berlingo 75cv |
-| Safety — limiters | 1 MAP + 1 CURVE | ✅ Rail_pSetPointMax, EngPrt_qLim |
-| Popbang — overrun | 2 VALUEs | ⚠ ancrage sur LoGear MAP, sanity-checked |
-| EGR — seuil coupure | 1 VALUE | ⚠ ancrage, à vérifier manuellement avant patch |
+| Stage 1 — couple/fuel/rail/timing | 6 MAPs + 1 MAP propulsion | ✅ Tous fingerprints validés sur ori.BIN et Berlingo 75cv |
+| Safety — limiters | 1 MAP + 1 CURVE + 1 VALUE | ✅ Rail max, EngPrt_qLim, AccPed_trqNMRMax |
+| Smoke / combustion | 1 MAP (FlMng_rLmbdSmk) + 1 MAP timing | ✅ clé pour Stage 1 diesel |
+| Air / flow | 2 MAPs + 1 CURVE | ✅ AFSCD correction / substitute / linearisation |
+| Fuel / driver | 1 CURVE fuel density + 1 MAP inverse | ✅ |
+| Popbang — overrun | 2 VALUEs | ⚠ ancrage sur LoGear, sanity-checked |
+| EGR + non-monitored | 2 VALUEs | ⚠ ancrage, vérifier manuellement avant patch |
+
+## Export A2L ASAP2 (utilisable dans WinOLS, TunerPro, EcuFlash)
+
+open_damos peut être exporté en format **A2L ASAP2 standard** — la même spec qu'utilisent les damos commerciaux :
+
+| Route | Description |
+|-------|-------------|
+| `GET /api/ecu/edc16c34/open-damos.a2l` | **Baseline A2L** (adresses du damos de référence ori.BIN) |
+| `GET /api/projects/:id/open-damos.a2l` | **A2L relocalisé pour TA ROM** — les fingerprints ont résolu les vraies adresses de ton firmware |
+| `GET /api/projects/:id/open-damos.json` | JSON structuré avec la relocation complète (adresses, scores, matchMode) |
+
+Les headers HTTP `X-Open-Damos-Fingerprint` / `X-Open-Damos-Anchor` / `X-Open-Damos-Total` indiquent combien d'entries ont été relocalisées par fingerprint (fiable) vs anchor (approximatif).
+
+Dans l'UI : bouton **🧬 open_damos** dans la toolbar (à côté de 📑 A2L) — click pour télécharger l'A2L relocalisé du projet courant. À utiliser :
+- Dans **WinOLS** : `File → Read assignment file` avec le .a2l téléchargé → les 20 maps s'affichent avec leurs axes et unités
+- Dans **open-car-reprog** : re-upload via `📑 A2L` pour que les paramètres A2L à gauche soient propres
+- Dans **TunerPro / EcuFlash** : supporté par le format ASAP2 standard
 
 **Compatibilité** : toute la famille **Bosch EDC16C34 PSA DV6TED4** (1.6 HDi 75/90/110 cv) — Citroën Berlingo / C3 / C4, Peugeot 206 / 207 / 307 / 308 / 407 / Partner, Ford Fiesta TDCi, Mazda 2 / 3 MZ-CD. Testé end-to-end sur `ori.BIN` (firmware de référence) et `9663944680.Bin` (Berlingo II 1.6 HDi 75cv, SW Bosch `1037383736`).
 
