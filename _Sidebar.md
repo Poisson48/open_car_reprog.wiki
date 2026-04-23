@@ -14,6 +14,7 @@
 - [⚡ Auto-mods](Auto-mods)
 - [🚗 Templates véhicule](Templates-vehicule)
 - [🔎 Map-Finder](Map-Finder)
+- [🧬 open_damos](Open-DAMOS)
 
 **Git workflow**
 - [🌿 Workflow git](Workflow-git)

@@ -188,11 +188,32 @@ Le flash via MPPS/KESS/Galletto recalcule :
 
 ---
 
-# Partie 2 — Sans damos (ROM seul, pas d'A2L)
+# Partie 2 — Sans damos matchant ton firmware (cas Berlingo)
 
-Cas réel : tu as un calculateur **qui n'est pas dans le catalog** (par exemple une génération plus récente, un autre constructeur, un ECU exotique), ou **un A2L partiel** qui ne déclare pas tes cartes de tuning.
+Cas réel : tu as une ROM d'un firmware **différent** du damos A2L fourni (ex : Citroën Berlingo II 1.6 HDi 75 cv, SW Bosch `1037383736`). Le damos.a2l ne matche PAS ta ROM, et acheter celui qui correspond coûte 50-200 €.
 
-Sans A2L, tu n'as **aucun nom**, **aucun axe**, **aucune unité**. Il faut déduire. Deux approches complémentaires.
+## Approche 0 — Laisser open_damos faire le job (recommandé)
+
+**[open_damos](Open-DAMOS)** est un damos libre (licence CC0) qui utilise les axes RPM/pédale/pression comme empreintes et scanne ta ROM pour retrouver les maps, **à n'importe quelle adresse**. Tu n'as **rien** à faire de spécial.
+
+Étapes :
+1. Importer ta ROM (même celle d'un firmware non-standard)
+2. Clic **`⚡ Auto-mods → Appliquer Stage 1`**
+3. Le serveur détecte que le damos A2L ne matche pas → fallback open_damos → scan par fingerprint des 5 maps Stage 1 → application directe à leurs vraies adresses
+
+**Exemple validé** sur `9663944680.Bin` (Berlingo II 1.6 HDi 75cv) :
+
+| Map | Adresse ori.BIN (damos) | Adresse Berlingo (open_damos auto) | Δ |
+|-----|-------------------------|------------------------------------|----|
+| `AccPed_trqEngHiGear_MAP` | `0x1C1448` | **`0x1C162C`** | +484 |
+| `AccPed_trqEngLoGear_MAP` | `0x1C168C` | **`0x1C1AB4`** | +1064 |
+| `FMTC_trq2qBas_MAP` | `0x1C9AAA` | **`0x1CCAD2`** | +12328 |
+| `Rail_pSetPointBase_MAP` | `0x1E726C` | **`0x1F0864`** | +38392 |
+| `EngPrt_trqAPSLim_MAP` | `0x1C8838` | **`0x1CB482`** | +11338 |
+
+La réponse du serveur indique `addressSource: "open_damos:fingerprint"` pour chaque map relocalisée. Stage 1 est identique à la Partie 1 — le sujet est totalement transparent pour l'utilisateur.
+
+---
 
 ## Approche A — Map-Finder : scanner la ROM
 

@@ -27,6 +27,7 @@
 - **[Auto-mods](Auto-mods)** — Stage 1, Pop & Bang, DPF/FAP OFF, EGR OFF, Speed limiter
 - **[Templates véhicule](Templates-vehicule)** — presets one-click par famille de voiture (Stage 1 Safe / Sport / Dépollution)
 - **[Map-Finder](Map-Finder)** — détection heuristique auto de MAPs (ROMs sans A2L)
+- **[open_damos](Open-DAMOS)** 🧬 — damos libre (CC0) qui relocalise les maps par empreinte d'axes. Stage 1 marche sur n'importe quel firmware EDC16C34 PSA sans acheter de damos Bosch
 
 ### Git workflow
 - **[Workflow git](Workflow-git)** — branches, graph, diff map-level, auto-commit messages, compare view, compare vs fichier, restore, undo/redo
@@ -50,6 +51,7 @@
 | Graph d'historique | ❌ | ✅ |
 | Compare view per-cellule | ⚠ limité | ✅ |
 | Compare view vs fichier .bin externe | ✅ | ✅ |
+| **Damos libre** (open_damos — auto-relocate par empreinte d'axes) | ❌ (damos payant par firmware) | ✅ (CC0) |
 | Correction checksums | ✅ (modules payants) | ❌ (fait par MPPS/KESS/Galletto au flash) |
 | Vue 3D map (yaw/pitch souris) | ✅ | ✅ |
 | Slice viewer (ligne/colonne → graph) | ✅ | ✅ |
