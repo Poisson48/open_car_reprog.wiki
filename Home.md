@@ -10,6 +10,7 @@
 
 1. **[Installation](Installation)** — cloner, `npm install`, `node server.js`
 2. **[Tutoriel complet](Tutoriel)** — de la création d'un projet au flash final (pas-à-pas avec captures)
+3. **[Tuto Stage 1 (avec/sans damos)](Tuto-Stage1)** — cas réel sur Berlingo 1.6 HDi 110 : deux workflows en parallèle, ce qu'il faut savoir avant de flasher
 
 ## Documentation
 
