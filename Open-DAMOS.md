@@ -76,6 +76,28 @@ Le code vit dans `src/open-damos.js` (~220 lignes). Pour chaque MAP/CURVE :
 
 ---
 
+## Badge Damos-match dans l'UI
+
+Quand tu importes une ROM, l'app fetch `GET /api/projects/:id/a2l/match` et affiche un badge dans la toolbar :
+
+| Badge | Score | Signification |
+|-------|-------|---------------|
+| **🟢 Damos OK** | ≥ 90 % | Le damos correspond à ta ROM — Stage 1 utilise les adresses A2L directement |
+| **🟠 Damos partiel** | 30-89 % | Firmware cousin — chaque map A2L est vérifiée, fallback open_damos si échec |
+| **🔴 Damos mismatch** | < 30 % | Le damos est pour un autre firmware — open_damos prend le relais via fingerprint |
+
+![damos-match-green](images/berlingo-e2e-00-damos-match-badge.png)
+
+*Badge vert 100 % sur ori.BIN (firmware de référence du damos).*
+
+![damos-match-red](images/berlingo-e2e-01-damos-mismatch-badge.png)
+
+*Badge rouge 5 % sur un Berlingo 1.6 HDi 75cv (SW Bosch `1037383736`) — damos.a2l est pour un firmware différent. open_damos prend le relais automatiquement.*
+
+Click sur le badge → modal avec détails (combien d'entries valident, source damos custom/catalog, recommandations). Aucune action requise : la cascade d'adresses gère le mismatch.
+
+---
+
 ## Intégration dans l'app
 
 Cascade d'adresses dans `/api/projects/:id/stage1` (et endpoints dérivés) :

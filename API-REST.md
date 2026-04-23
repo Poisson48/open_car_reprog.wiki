@@ -119,6 +119,7 @@ Trié par **tightness** (cellules changées / cellules totales) descendant — l
 | GET | `/api/projects/:id/parameters/:name` | Détail d'un paramètre projet |
 | POST | `/api/projects/:id/a2l` | Upload d'un `.a2l` personnalisé (multipart `a2l`) — parsé à chaud |
 | GET | `/api/projects/:id/a2l/info` | `{ custom: bool, fileName?, characteristicsCount? }` |
+| GET | `/api/projects/:id/a2l/match` | **Damos-match score** : `{ score, status: match\|partial\|mismatch, message, sampled, plausible, padding }`. Échantillonne 200 entries A2L avec adresse, vérifie si chaque header est lisible dans la ROM. Score ≥ 90 = damos OK, < 30 = mismatch → open_damos prend le relais. |
 | DELETE | `/api/projects/:id/a2l` | Supprime le custom A2L → retour au catalog |
 
 Exemple :
