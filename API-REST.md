@@ -8,7 +8,7 @@ Toutes les routes sont sous `/api`. Le serveur écoute par défaut sur `http://l
 
 | Méthode | Route | Description |
 |---------|-------|-------------|
-| GET | `/api/version` | `{ "version": "0.1.0" }` depuis package.json |
+| GET | `/api/version` | `{ "version": "0.2.0" }` depuis package.json |
 | GET | `/api/ecu` | Liste du catalog : `[{ id, name, a2l, stage1, popbang }]` |
 
 ---
